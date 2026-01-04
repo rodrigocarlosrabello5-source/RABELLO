@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Pneus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Controle de Pneus</h1>
+  <span>Rodrigo Rabello Treinamentos</span>
+</header>
+
+<nav>
+  <button onclick="mostrar('cadastro')">Cadastrar Pneu</button>
+  <button onclick="mostrar('lista')">Pneus</button>
+  <button onclick="mostrar('inspecao')">Inspeção</button>
+</nav>
+
+<main>
+
+<section id="cadastro">
+  <h2>Novo Pneu</h2>
+  <input id="codigo" placeholder="Código / Nº Fogo">
+  <input id="marca" placeholder="Marca">
+  <input id="medida" placeholder="Medida">
+  <input id="valor" type="number" placeholder="Valor">
+  <select id="status">
+    <option>Estoque</option>
+    <option>Em uso</option>
+    <option>Sucata</option>
+  </select>
+  <button onclick="salvarPneu()">Salvar</button>
+</section>
+
+<section id="lista" class="hidden">
+  <h2>Lista de Pneus</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Marca</th>
+        <th>Medida</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="listaPneus"></tbody>
+  </table>
+</section>
+
+<section id="inspecao" class="hidden">
+  <h2>Inspeção</h2>
+  <input id="inspCodigo" placeholder="Código do Pneu">
+  <input id="sulco" type="number" placeholder="Sulco (mm)">
+  <textarea id="obs" placeholder="Observações"></textarea>
+  <button onclick="registrarInspecao()">Registrar</button>
+  <p id="alerta"></p>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #556B2F;
+  color: #fff;
+  padding: 15px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #ddd;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+main {
+  padding: 15px;
+}
+
+section {
+  background: #fff;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+#alerta {
+  font-weight: bold;
+}
+let pneus = JSON.parse(localStorage.getItem('pneus')) || [];
+
+function mostrar(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'lista') listar();
+}
+
+function salvarPneu() {
+  const pneu = {
+    codigo: codigo.value,
+    marca: marca.value,
+    medida: medida.value,
+    valor: valor.value,
+    status: status.value
+  };
+  pneus.push(pneu);
+  localStorage.setItem('pneus', JSON.stringify(pneus));
+  alert('Pneu cadastrado');
+}
+
+function listar() {
+  listaPneus.innerHTML = '';
+  pneus.forEach(p => {
+    listaPneus.innerHTML += `
+      <tr>
+        <td>${p.codigo}</td>
+        <td>${p.marca}</td>
+        <td>${p.medida}</td>
+        <td>${p.status}</td>
+      </tr>`;
+  });
+}
+
+function registrarInspecao() {
+  const mm = Number(sulco.value);
+  if (mm < 3) {
+    alerta.textContent = '⚠️ ALERTA: Sulco abaixo do limite!';
+    alerta.style.color = 'red';
+  } else {
+    alerta.textContent = '✅ Pneu dentro do padrão';
+    alerta.style.color = 'green';
+  }
+}
