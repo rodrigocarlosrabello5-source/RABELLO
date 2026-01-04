@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Inspeção de Carretas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea, select, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.checklist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+}
+
+button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button:active {
+    background: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛻 Inspeção de Carreta</h1>
+
+<div class="card">
+    <label>Placa da Carreta</label>
+    <input id="placa" placeholder="ABC-1234">
+
+    <label>Modelo</label>
+    <input id="modelo">
+
+    <label>Data</label>
+    <input type="date" id="data">
+</div>
+
+<div class="card">
+    <h3>Checklist</h3>
+
+    <div class="checklist-item">
+        <span>Pneus</span>
+        <select id="pneus">
+            <option>OK</option>
+            <option>Com problema</option>
+        </select>
+    </div>
+
+    <div class="checklist-item">
+        <span>Freios</span>
+        <select id="freios">
+            <option>OK</option>
+            <option>Com problema</option>
+        </select>
+    </div>
+
+    <div class="checklist-item">
+        <span>Iluminação</span>
+        <select id="luzes">
+            <option>OK</option>
+            <option>Com problema</option>
+        </select>
+    </div>
+
+    <div class="checklist-item">
+        <span>Suspensão</span>
+        <select id="suspensao">
+            <option>OK</option>
+            <option>Com problema</option>
+        </select>
+    </div>
+
+    <div class="checklist-item">
+        <span>Estrutura</span>
+        <select id="estrutura">
+            <option>OK</option>
+            <option>Com problema</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <label>Observações</label>
+    <textarea id="obs" rows="4"></textarea>
+
+    <label>Fotos da Inspeção</label>
+    <input type="file" accept="image/*" multiple>
+</div>
+
+<button onclick="salvar()">💾 Salvar Inspeção</button>
+
+<script>
+function salvar() {
+    const inspecao = {
+        placa: placa.value,
+        modelo: modelo.value,
+        data: data.value,
+        pneus: pneus.value,
+        freios: freios.value,
+        luzes: luzes.value,
+        suspensao: suspensao.value,
+        estrutura: estrutura.value,
+        obs: obs.value
+    };
+
+    let lista = JSON.parse(localStorage.getItem("inspecoes")) || [];
+    lista.push(inspecao);
+    localStorage.setItem("inspecoes", JSON.stringify(lista));
+
+    alert("Inspeção salva com sucesso!");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
