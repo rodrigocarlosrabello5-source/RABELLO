@@ -1,0 +1,174 @@
+name: Jekyll site CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the site in the jekyll/builder container
+      run: |
+        docker run \
+        -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
+        jekyll/builder:latest /bin/bash -c "chmod -R 777 /srv/jekyll && jekyll build --future"
+<h3>Checklist Estrutural e de Segurança</h3>
+
+<!-- Sistema de Freios -->
+<div class="form-group">
+    <label>Sistema de Freios</label>
+    <select name="sistema_freios">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Catracas de Freio</label>
+    <select name="catracas_freio">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Suspensão -->
+<div class="form-group">
+    <label>Suspensão</label>
+    <select name="suspensao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Pneus -->
+<div class="form-group">
+    <label>Pneus</label>
+    <select name="pneus">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Estrutura -->
+<div class="form-group">
+    <label>Soldas Estruturais</label>
+    <select name="solda">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Fueiros</label>
+    <select name="fueiros">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Barrotes</label>
+    <select name="barrotes">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Malhais</label>
+    <select name="malhais">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Amarração -->
+<div class="form-group">
+    <label>Catracas de Amarração</label>
+    <select name="catracas_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Ganchos de Amarração</label>
+    <select name="gancho_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Cintas de Amarração</label>
+    <select name="cinta_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Sistema Elétrico -->
+<div class="form-group">
+    <label>Sistema Elétrico</label>
+    <select name="sistema_eletrico">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Ar Comprimido -->
+<div class="form-group">
+    <label>Sistema de Ar Comprimido</label>
+    <select name="sistema_ar">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Sinalização e Acoplamento -->
+<div class="form-group">
+    <label>Placa de Comprimento (30 metros)</label>
+    <select name="placa_30m">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>5ª Roda</label>
+    <select name="quinta_roda">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Pino Rei</label>
+    <select name="pino_rei">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Proteções -->
+<div class="form-group">
+    <label>Para-lamas</label>
+    <select name="paralamas">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Para-choque Traseiro (Para-motoqueiro)</label>
+    <select name="paramotoqueiro">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
