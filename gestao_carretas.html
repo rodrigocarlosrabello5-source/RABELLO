@@ -1,141 +1,155 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Gestão de Carretas</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        .submit-btn {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        .submit-btn:hover {
-            background-color: #45a049;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>Controle de Gestão de Carretas</h2>
-        <form action="#" method="POST">
-            
-            <!-- Seção de Dados do Veículo -->
-            <h3>Dados do Veículo</h3>
-            <div class="form-group">
-                <label for="placa_veiculo">Placa do Veículo (Cavalo)</label>
-                <input type="text" id="placa_veiculo" name="placa_veiculo" required>
-            </div>
-            <div class="form-group">
-                <label for="placa_carreta">Placa da Carreta</label>
-                <input type="text" id="placa_carreta" name="placa_carreta" required>
-            </div>
-            <div class="form-group">
-                <label for="tipo_carreta">Tipo de Carreta</label>
-                <select id="tipo_carreta" name="tipo_carreta">
-                    <option value="florestal">Florestal (Pino/Eucalipto)</option>
-                    <option value="sider">Sider</option>
-                    <option value="graneleiro">Graneleiro</option>
-                    <option value="outros">Outros</option>
-                </select>
-            </div>
 
-            <!-- Seção de Dados do Motorista -->
-            <h3>Dados do Motorista</h3>
-            <div class="form-group">
-                <label for="nome_motorista">Nome do Motorista</label>
-                <input type="text" id="nome_motorista" name="nome_motorista" required>
-            </div>
-            <div class="form-group">
-                <label for="cnh_motorista">CNH (Registro)</label>
-                <input type="text" id="cnh_motorista" name="cnh_motorista" required>
-            </div>
+<h3>Checklist Estrutural e de Segurança</h3>
 
-            <!-- Seção de Operação/Viagem -->
-            <h3>Operação/Viagem</h3>
-            <div class="form-group">
-                <label for="data_hora_saida">Data e Hora de Saída</label>
-                <input type="datetime-local" id="data_hora_saida" name="data_hora_saida" required>
-            </div>
-            <div class="form-group">
-                <label for="origem">Origem (Local de Carregamento)</label>
-                <input type="text" id="origem" name="origem" required>
-            </div>
-             <div class="form-group">
-                <label for="destino">Destino (Local de Descarga)</label>
-                <input type="text" id="destino" name="destino" required>
-            </div>
-            <div class="form-group">
-                <label for="tipo_carga">Tipo de Carga</label>
-                <input type="text" id="tipo_carga" name="tipo_carga">
-            </div>
-            <div class="form-group">
-                <label for="peso_carga">Peso da Carga (ton)</label>
-                <input type="number" id="peso_carga" name="peso_carga" step="0.01">
-            </div>
-            <div class="form-group">
-                <label for="odometro_saida">Odômetro na Saída (km)</label>
-                <input type="number" id="odometro_saida" name="odometro_saida" required>
-            </div>
+<!-- Sistema de Freios -->
+<div class="form-group">
+    <label>Sistema de Freios</label>
+    <select name="sistema_freios">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
 
-            <!-- Seção de Manutenção e Checklist -->
-             <h3>Manutenção e Checklist</h3>
-            <div class="form-group">
-                <label for="checklist_pneus">Checklist Pneus (Conforme?)</label>
-                <select id="checklist_pneus" name="checklist_pneus">
-                    <option value="sim">Sim</option>
-                    <option value="nao">Não</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="checklist_freios">Checklist Freios (Conforme?)</label>
-                <select id="checklist_freios" name="checklist_freios">
-                    <option value="sim">Sim</option>
-                    <option value="nao">Não</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="obs_manutencao">Observações Gerais / Não Conformidades</label>
-                <textarea id="obs_manutencao" name="obs_manutencao" rows="4"></textarea>
-            </div>
-            
-            <div class="form-group">
-                <button type="submit" class="submit-btn">Registrar Operação</button>
-            </div>
-        </form>
-    </div>
-</body>
-</html>
+<div class="form-group">
+    <label>Catracas de Freio</label>
+    <select name="catracas_freio">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Suspensão -->
+<div class="form-group">
+    <label>Suspensão</label>
+    <select name="suspensao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Pneus -->
+<div class="form-group">
+    <label>Pneus</label>
+    <select name="pneus">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Estrutura -->
+<div class="form-group">
+    <label>Soldas Estruturais</label>
+    <select name="solda">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Fueiros</label>
+    <select name="fueiros">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Barrotes</label>
+    <select name="barrotes">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Malhais</label>
+    <select name="malhais">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Amarração -->
+<div class="form-group">
+    <label>Catracas de Amarração</label>
+    <select name="catracas_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Ganchos de Amarração</label>
+    <select name="gancho_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Cintas de Amarração</label>
+    <select name="cinta_amarracao">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Sistema Elétrico -->
+<div class="form-group">
+    <label>Sistema Elétrico</label>
+    <select name="sistema_eletrico">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Ar Comprimido -->
+<div class="form-group">
+    <label>Sistema de Ar Comprimido</label>
+    <select name="sistema_ar">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Sinalização e Acoplamento -->
+<div class="form-group">
+    <label>Placa de Comprimento (30 metros)</label>
+    <select name="placa_30m">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>5ª Roda</label>
+    <select name="quinta_roda">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Pino Rei</label>
+    <select name="pino_rei">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<!-- Proteções -->
+<div class="form-group">
+    <label>Para-lamas</label>
+    <select name="paralamas">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Para-choque Traseiro (Para-motoqueiro)</label>
+    <select name="paramotoqueiro">
+        <option value="conforme">Conforme</option>
+        <option value="nao_conforme">Não Conforme</option>
+    </select>
+</div>
